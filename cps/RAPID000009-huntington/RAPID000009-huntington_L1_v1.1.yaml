@@ -1,0 +1,70 @@
+# RAPID000009-huntington_L1_v1.1.yaml
+cp_name: RAPID000009-huntington_L1_v1.1
+schema_version: "0.1.1"
+title: "Huntington disease – Level 1"
+disease:
+  disease_entity_id: RAPID000009
+  mondo_id: MONDO:0007739
+  slug: huntington
+  name: "Huntington disease"
+  included_mondo_ids: [MONDO:0007739, MONDO:0016621, MONDO:0042980]
+level: L1
+search_mode: population
+provenance:
+  authored_by: "Freya B-P"
+  authored_date: "2026-11-23"
+  change_note: "SNOMED codes matched exactly, without descendants."
+  supersedes: RAPID000009-huntington_L1_v1.0
+expected_flag_rate:
+  basis: measured
+  source: "Orphanet prevalence, Mendelian curation record ece22be"
+  low_per_100k: 0.19
+  high_per_100k: 1.71
+notes: "Expected flag rate: ascertainment 10%-90% of true cases diagnosed and coded."
+
+features:
+  - id: f1
+    module: diagnostic_code
+    name: "Huntington disease diagnosis codes"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: ICD10CM, code: "G10", label: "Huntington's disease", include_descendants: true}
+      - {vocabulary: SNOMED, code: "182747006", label: "Westphal disease", include_descendants: false}
+      - {vocabulary: SNOMED, code: "230299004", label: "Juvenile onset Huntington's disease", include_descendants: false}
+      - {vocabulary: SNOMED, code: "58756001", label: "Huntington's chorea", include_descendants: false}
+      - {vocabulary: SNOMED, code: "155006000", label: "Huntington's disease (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "192176001", label: "[X]Dementia in Huntington's disease (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "230300007", label: "Late onset Huntington's disease (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "230301006", label: "Akinetic-rigid form of Huntington's disease (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "442344002", label: "Dementia due to Huntington chorea (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "82361000119107", label: "Altered behavior in dementia due to Huntington chorea (disorder)", include_descendants: false}
+    text_terms:
+      - "juvenile Huntington chorea"
+      - "Huntington chorea"
+      - "Huntington disease"
+      - "Huntington's chorea"
+      - "Huntington's Disease"
+      - "Huntington's disease"
+  - id: f2
+    module: genetic_finding
+    name: "Pathogenic or likely pathogenic HTT variant"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: LOINC, code: "53037-8", label: "Genetic variation clinical significance [Imp]", include_descendants: false}
+    genetic:
+      gene_symbol: HTT
+      hgnc_id: HGNC:4851
+      interpretations:
+        - {vocabulary: LOINC, code: "LA6668-3", label: Pathogenic}
+        - {vocabulary: LOINC, code: "LA26332-9", label: "Likely pathogenic"}
+  - id: f3
+    module: medication
+    name: tetrabenazine
+    specificity_tier: 1
+    codes:
+      - {vocabulary: RXNORM, code: "10390", label: tetrabenazine, include_descendants: true}
+
+disjuncts:
+  - {id: d1, feature: f1, label: "Huntington disease diagnosis codes"}
+  - {id: d2, feature: f2, label: "Pathogenic or likely pathogenic HTT variant"}
+  - {id: d3, feature: f3, label: tetrabenazine}

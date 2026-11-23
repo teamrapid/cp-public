@@ -1,0 +1,53 @@
+# RAPID000007-gsd3_L1_v1.1.yaml
+cp_name: RAPID000007-gsd3_L1_v1.1
+schema_version: "0.1.1"
+title: "glycogen storage disease III – Level 1"
+disease:
+  disease_entity_id: RAPID000007
+  mondo_id: MONDO:0009291
+  slug: gsd3
+  name: "glycogen storage disease III"
+  included_mondo_ids: [MONDO:0009291]
+level: L1
+search_mode: population
+provenance:
+  authored_by: "Freya B-P"
+  authored_date: "2026-11-23"
+  change_note: "Genetic finding removed: the disease is recessive and one pathogenic variant also matches carriers. SNOMED codes matched exactly, without descendants."
+  supersedes: RAPID000007-gsd3_L1_v1.0
+expected_flag_rate:
+  basis: measured
+  source: "Orphanet prevalence, Mendelian curation record ece22be"
+  low_per_100k: 0.1
+  high_per_100k: 0.9
+notes: "Expected flag rate: ascertainment 10%-90% of true cases diagnosed and coded."
+
+features:
+  - id: f1
+    module: diagnostic_code
+    name: "glycogen storage disease III diagnosis codes"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: ICD10CM, code: "E74.03", label: "Cori disease", include_descendants: true}
+      - {vocabulary: SNOMED, code: "66937008", label: "Glycogen storage disease type III", include_descendants: false}
+      - {vocabulary: SNOMED, code: "124472001", label: "Deficiency of amylo-1,6-glucosidase (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "124474000", label: "Deficiency of alpha-dextrin endo-1,6-alpha-glucosidase (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "272938000", label: "Deficiency of limit dextrinase (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "367406009", label: "Deficiency of alpha-dextrin endo-1,6-alpha-glucosidase (disorder)", include_descendants: false}
+    text_terms:
+      - "glycogen storage disease caused by mutation in AGL"
+      - "glycogenosis due to glycogen debranching enzyme deficiency"
+      - "GSD due to glycogen debranching enzyme deficiency"
+      - "glycogen storage disease type 3"
+      - "glycogen storage disease type III"
+      - "AGL glycogen storage disease"
+      - "glycogen storage disease III"
+      - "glycogenosis type 3"
+      - "glycogenosis type III"
+      - "amylo-1,6-glucosidase deficiency"
+      - "Cori disease"
+      - "Cori-Forbes disease"
+      - "Forbes disease"
+
+disjuncts:
+  - {id: d1, feature: f1, label: "glycogen storage disease III diagnosis codes"}

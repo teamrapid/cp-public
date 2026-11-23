@@ -1,0 +1,96 @@
+# RAPID000010-mps2_L1_v1.1.yaml
+cp_name: RAPID000010-mps2_L1_v1.1
+schema_version: "0.1.1"
+title: "mucopolysaccharidosis type 2 – Level 1"
+disease:
+  disease_entity_id: RAPID000010
+  mondo_id: MONDO:0010674
+  slug: mps2
+  name: "mucopolysaccharidosis type 2"
+  included_mondo_ids: [MONDO:0010674, MONDO:0016315, MONDO:0016316]
+level: L1
+search_mode: population
+provenance:
+  authored_by: "Freya B-P"
+  authored_date: "2026-11-23"
+  change_note: "Genetic finding removed: the disease is X-linked recessive and one pathogenic variant also matches female carriers. SNOMED codes matched exactly, without descendants."
+  supersedes: RAPID000010-mps2_L1_v1.0
+expected_flag_rate:
+  basis: measured
+  source: "Orphanet prevalence, Mendelian curation record ece22be"
+  low_per_100k: 0.007
+  high_per_100k: 0.063
+notes: "Expected flag rate: ascertainment 10%-90% of true cases diagnosed and coded."
+
+features:
+  - id: f1
+    module: diagnostic_code
+    name: "mucopolysaccharidosis type 2 diagnosis codes"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: ICD10CM, code: "E76.1", label: "Mucopolysaccharidosis, type II", include_descendants: true}
+      - {vocabulary: SNOMED, code: "5667009", label: "Hunter's syndrome, mild form", include_descendants: false}
+      - {vocabulary: SNOMED, code: "70737009", label: "Mucopolysaccharidosis, MPS-II", include_descendants: false}
+      - {vocabulary: SNOMED, code: "73146005", label: "Hunter's syndrome, severe form", include_descendants: false}
+      - {vocabulary: SNOMED, code: "61413000", label: "Deficiency of iduronate-2-sulfatase (disorder)", include_descendants: false}
+    text_terms:
+      - "iduronate 2-sulfatase deficiency type A"
+      - "iduronate 2-sulfatase deficiency type B"
+      - "mucopolysaccharidosis type 2, attenuated form"
+      - "mucopolysaccharidosis type 2, severe form"
+      - "mucopolysaccharidosis type II, attenuated form"
+      - "mucopolysaccharidosis type II, severe form"
+      - "Hunter syndrome type A"
+      - "Hunter syndrome type B"
+      - "mucopolysaccharidosis II, X-linked recessive"
+      - "iduronate 2-sulfatase deficiency"
+      - "mucopolysaccharidosis type 2"
+      - "mucopolysaccharidosis type 2A"
+      - "mucopolysaccharidosis type 2B"
+      - "Mucopolysaccharidosis Type II"
+      - "mucopolysaccharidosis type II"
+      - "mucopolysaccharidosis type IIA"
+      - "mucopolysaccharidosis type IIB"
+      - "mucopolysaccharidosis, type 2"
+      - "mucopolysaccharidosis, type II"
+      - "sulfoiduronate sulfatase deficiency"
+      - "Hunter syndrome"
+      - "Hunter's syndrome"
+  - id: f2
+    module: diagnostic_test
+    name: "Iduronate-2-Sulfatase, below the reference range"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: LOINC, code: "24087-9", label: "Iduronate-2-Sulfatase [Enzymatic activity/volume] in Serum or Plasma", include_descendants: false}
+      - {vocabulary: LOINC, code: "24088-7", label: "Iduronate-2-Sulfatase [Enzymatic activity/mass] in Fibroblast", include_descendants: false}
+      - {vocabulary: LOINC, code: "24089-5", label: "Iduronate-2-Sulfatase [Enzymatic activity/mass] in Leukocytes", include_descendants: false}
+      - {vocabulary: LOINC, code: "2456-2", label: "Iduronate-2-Sulfatase [Enzymatic activity/mass] in Tissue", include_descendants: false}
+      - {vocabulary: LOINC, code: "79462-8", label: "Iduronate-2-Sulfatase [Enzymatic activity/volume] in DBS", include_descendants: false}
+    result:
+      kind: numeric
+      operator: below_ref_low
+  - id: f3
+    module: medication
+    name: idursulfase
+    specificity_tier: 1
+    codes:
+      - {vocabulary: RXNORM, code: "644101", label: idursulfase, include_descendants: true}
+  - id: f4
+    module: medication
+    name: "idursulfase beta"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: RXNORM, code: "1996266", label: "idursulfase beta", include_descendants: true}
+  - id: f5
+    module: medication
+    name: "pabinafusp alfa"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: RXNORM, code: "2286564", label: "pabinafusp alfa", include_descendants: true}
+
+disjuncts:
+  - {id: d1, feature: f1, label: "mucopolysaccharidosis type 2 diagnosis codes"}
+  - {id: d2, feature: f2, label: "Iduronate-2-Sulfatase, below the reference range"}
+  - {id: d3, feature: f3, label: idursulfase}
+  - {id: d4, feature: f4, label: "idursulfase beta"}
+  - {id: d5, feature: f5, label: "pabinafusp alfa"}

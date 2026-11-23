@@ -1,0 +1,101 @@
+# RAPID000006-gsd2_L1_v1.1.yaml
+cp_name: RAPID000006-gsd2_L1_v1.1
+schema_version: "0.1.1"
+title: "glycogen storage disease II – Level 1"
+disease:
+  disease_entity_id: RAPID000006
+  mondo_id: MONDO:0009290
+  slug: gsd2
+  name: "glycogen storage disease II"
+  included_mondo_ids: [MONDO:0009290, MONDO:0017694, MONDO:0018485]
+level: L1
+search_mode: population
+provenance:
+  authored_by: "Freya B-P"
+  authored_date: "2026-11-23"
+  change_note: "Genetic findings removed: the disease is recessive and one pathogenic variant also matches carriers. A broad enzyme-class SNOMED code removed. SNOMED codes matched exactly, without descendants."
+  supersedes: RAPID000006-gsd2_L1_v1.0
+expected_flag_rate:
+  basis: measured
+  source: "Orphanet prevalence, Mendelian curation record ece22be"
+  low_per_100k: 0.25
+  high_per_100k: 2.25
+notes: "Expected flag rate: ascertainment 10%-90% of true cases diagnosed and coded."
+
+features:
+  - id: f1
+    module: diagnostic_code
+    name: "glycogen storage disease II diagnosis codes"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: ICD10CM, code: "E74.02", label: "Pompe disease", include_descendants: true}
+      - {vocabulary: SNOMED, code: "274864009", label: "Glycogen storage disease due to acid maltase deficiency", include_descendants: false}
+      - {vocabulary: SNOMED, code: "722302009", label: "Glycogen storage disease due to acid maltase deficiency, infantile onset", include_descendants: false}
+      - {vocabulary: SNOMED, code: "722343009", label: "Glycogen storage disease due to acid maltase deficiency, late-onset", include_descendants: false}
+      - {vocabulary: SNOMED, code: "124454007", label: "Deficiency of glucan 1,4-alpha-glucosidase (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "190741002", label: "Glycogenosis: [generalised] or [Pompe's disease] or [type 2] (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "237967002", label: "Lysosomal alpha-1,4-glucosidase deficiency (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "237968007", label: "Lysosomal alpha-1,4-glucosidase deficiency - infantile onset (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "237969004", label: "Lysosomal alpha-1,4-glucosidase deficiency - juvenile onset (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "237970003", label: "Lysosomal alpha-1,4-glucosidase deficiency - adult onset (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "76219003", label: "Glycogen storage disease, type II (disorder)", include_descendants: false}
+    text_terms:
+      - "glycogen storage disease caused by mutation in GAA"
+      - "glycogenosis due to acid maltase deficiency, infantile onset"
+      - "GSD due to acid maltase deficiency, infantile onset"
+      - "GSD due to acid maltase deficiency, late onset"
+      - "glycogen storage disease type 2, infantile onset"
+      - "glycogen storage disease type 2, late onset"
+      - "glycogen storage disease type II, infantile onset"
+      - "glycogen storage disease type II, late onset"
+      - "GSD due to acid maltase deficiency, late-onset"
+      - "glycogen storage disease type 2, late-onset"
+      - "glycogen storage disease type II, late-onset"
+      - "glycogenosis due to acid maltase deficiency"
+      - "GSD due to acid maltase deficiency"
+      - "alpha-1,4-glucosidase acid deficiency, infantile onset"
+      - "Alpha-1,4-glucosidase acid deficiency, late onset"
+      - "glycogen storage disease type 2"
+      - "glycogen storage disease type II"
+      - "glycogenosis type 2, infantile onset"
+      - "glycogenosis type 2, late onset"
+      - "glycogenosis type II, infantile onset"
+      - "glycogenosis type II, late onset"
+      - "Alpha-1,4-glucosidase acid deficiency, late-onset"
+      - "GAA glycogen storage disease"
+      - "glycogen storage disease II"
+      - "glycogenosis type 2, late-onset"
+      - "glycogenosis type II, late-onset"
+      - "Pompe disease, infantile onset"
+      - "Pompe disease, late onset"
+      - "acid maltase deficiency"
+      - "Alpha-1,4-glucosidase acid deficiency"
+      - "glycogenosis type 2"
+      - "glycogenosis type II"
+      - "Pompe disease, late-onset"
+      - "Pompe Disease"
+      - "Pompe disease"
+  - id: f2
+    module: medication
+    name: "alglucosidase alfa"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: RXNORM, code: "629565", label: "alglucosidase alfa", include_descendants: true}
+  - id: f3
+    module: medication
+    name: "avalglucosidase alfa"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: RXNORM, code: "2565814", label: "avalglucosidase alfa", include_descendants: true}
+  - id: f4
+    module: medication
+    name: "cipaglucosidase alfa"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: RXNORM, code: "2667433", label: "cipaglucosidase alfa", include_descendants: true}
+
+disjuncts:
+  - {id: d1, feature: f1, label: "glycogen storage disease II diagnosis codes"}
+  - {id: d2, feature: f2, label: "alglucosidase alfa"}
+  - {id: d3, feature: f3, label: "avalglucosidase alfa"}
+  - {id: d4, feature: f4, label: "cipaglucosidase alfa"}

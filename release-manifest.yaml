@@ -1,0 +1,32 @@
+# CP release manifest
+#
+# Append-only record of CP releases: one block per release date.
+# Rules:
+#   - Add a new release block at the bottom; never edit or reorder earlier ones.
+#   - date is ISO 8601 (YYYY-MM-DD), one block per date.
+#   - new:     CPs released for the first time.
+#   - updated: new versions of CPs released earlier.
+#   - cp is the CP name (the CP file name without .yaml).
+#   - batch belongs to the disease entity: it is set at the disease's first release
+#     and an updated CP always keeps the batch it was first released in.
+#
+# Example of a later release with an update:
+#   - date: 2026-12-15
+#     new: []
+#     updated:
+#       - {cp: RAPID000001-alport_L2A_v2.0, batch: 1}
+
+releases:
+  - date: 2026-11-23
+    new:
+      - {cp: RAPID000001-alport_L1_v1.1, batch: 1}
+      - {cp: RAPID000004-fabry_L1_v1.1, batch: 1}
+      - {cp: RAPID000006-gsd2_L1_v1.1, batch: 1}
+      - {cp: RAPID000007-gsd3_L1_v1.1, batch: 1}
+      - {cp: RAPID000008-gsd5_L1_v1.1, batch: 1}
+      - {cp: RAPID000009-huntington_L1_v1.1, batch: 1}
+      - {cp: RAPID000010-mps2_L1_v1.1, batch: 1}
+      - {cp: RAPID000011-mps4a_L1_v1.1, batch: 1}
+      - {cp: RAPID000012-mps4b_L1_v1.1, batch: 1}
+      - {cp: RAPID000013-pnh_L1_v1.1, batch: 1}
+    updated: []

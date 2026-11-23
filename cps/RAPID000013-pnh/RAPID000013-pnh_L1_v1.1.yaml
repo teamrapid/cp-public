@@ -1,0 +1,68 @@
+# RAPID000013-pnh_L1_v1.1.yaml
+cp_name: RAPID000013-pnh_L1_v1.1
+schema_version: "0.1.1"
+title: "paroxysmal nocturnal hemoglobinuria – Level 1"
+disease:
+  disease_entity_id: RAPID000013
+  mondo_id: MONDO:0100244
+  slug: pnh
+  name: "paroxysmal nocturnal hemoglobinuria"
+  included_mondo_ids: [MONDO:0100244, MONDO:0010438, MONDO:0014166]
+level: L1
+search_mode: population
+provenance:
+  authored_by: "Freya B-P"
+  authored_date: "2026-11-23"
+  change_note: "Phenotype feature removed: its mapped ICD-10 codes were broader than PNH. A broader SNOMED code (paroxysmal hemoglobinuria NOS) removed. SNOMED codes matched exactly, without descendants."
+  supersedes: RAPID000013-pnh_L1_v1.0
+expected_flag_rate:
+  basis: measured
+  source: "Orphanet prevalence, Mendelian curation record ece22be"
+  low_per_100k: 0.2
+  high_per_100k: 3.43
+notes: "Expected flag rate: ascertainment 10%-90% of true cases diagnosed and coded."
+
+features:
+  - id: f1
+    module: diagnostic_code
+    name: "paroxysmal nocturnal hemoglobinuria diagnosis codes"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: ICD10CM, code: "D59.5", label: "Paroxysmal nocturnal hemoglobinuria [Marchiafava-Micheli]", include_descendants: true}
+      - {vocabulary: SNOMED, code: "1963002", label: "Paroxysmal nocturnal haemoglobinuria", include_descendants: false}
+      - {vocabulary: SNOMED, code: "1251387004", label: "Occlusion of microvasculature of skin due to paroxysmal nocturnal hemoglobinuria-associated platelet plugs (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "441990004", label: "Thrombophilia due to paroxysmal nocturnal hemoglobinuria (disorder)", include_descendants: false}
+    text_terms:
+      - "paroxysmal nocturnal hemoglobinuria 2, autosomal dominant, somatic mutation"
+      - "paroxysmal nocturnal hemoglobinuria caused by mutation in PIGA"
+      - "paroxysmal nocturnal hemoglobinuria caused by mutation in pIgA"
+      - "paroxysmal nocturnal hemoglobinuria caused by mutation in PIGT"
+      - "paroxysmal nocturnal hemoglobinuria type 1"
+      - "paroxysmal nocturnal hemoglobinuria type 2"
+      - "acquired paroxysmal nocturnal hemoglobinuria"
+      - "hereditary paroxysmal nocturnal hemoglobinuria"
+      - "inherited paroxysmal nocturnal hemoglobinuria"
+      - "paroxysmal nocturnal hemoglobinuria 1"
+      - "paroxysmal nocturnal hemoglobinuria 2"
+      - "paroxysmal nocturnal hemoglobinuria, somatic"
+      - "PIGA paroxysmal nocturnal hemoglobinuria"
+      - "pIgA paroxysmal nocturnal hemoglobinuria"
+      - "PIGT paroxysmal nocturnal hemoglobinuria"
+      - "Marchiafava-Micheli disease"
+  - id: f2
+    module: medication
+    name: crovalimab
+    specificity_tier: 1
+    codes:
+      - {vocabulary: RXNORM, code: "2686619", label: crovalimab, include_descendants: true}
+  - id: f3
+    module: medication
+    name: danicopan
+    specificity_tier: 1
+    codes:
+      - {vocabulary: RXNORM, code: "2678952", label: danicopan, include_descendants: true}
+
+disjuncts:
+  - {id: d1, feature: f1, label: "paroxysmal nocturnal hemoglobinuria diagnosis codes"}
+  - {id: d2, feature: f2, label: crovalimab}
+  - {id: d3, feature: f3, label: danicopan}

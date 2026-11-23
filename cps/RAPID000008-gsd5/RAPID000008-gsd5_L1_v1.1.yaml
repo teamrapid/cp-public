@@ -1,0 +1,48 @@
+# RAPID000008-gsd5_L1_v1.1.yaml
+cp_name: RAPID000008-gsd5_L1_v1.1
+schema_version: "0.1.1"
+title: "glycogen storage disease V – Level 1"
+disease:
+  disease_entity_id: RAPID000008
+  mondo_id: MONDO:0009293
+  slug: gsd5
+  name: "glycogen storage disease V"
+  included_mondo_ids: [MONDO:0009293]
+level: L1
+search_mode: population
+provenance:
+  authored_by: "Freya B-P"
+  authored_date: "2026-11-23"
+  change_note: "Genetic finding and variant-presence test removed: the disease is recessive and one pathogenic variant also matches carriers. SNOMED codes matched exactly, without descendants."
+  supersedes: RAPID000008-gsd5_L1_v1.0
+expected_flag_rate:
+  basis: measured
+  source: "Orphanet prevalence, Mendelian curation record ece22be"
+  low_per_100k: 0.0035
+  high_per_100k: 0.0315
+notes: "Expected flag rate: ascertainment 10%-90% of true cases diagnosed and coded."
+
+features:
+  - id: f1
+    module: diagnostic_code
+    name: "glycogen storage disease V diagnosis codes"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: ICD10CM, code: "E74.04", label: "McArdle disease", include_descendants: true}
+      - {vocabulary: SNOMED, code: "55912009", label: "Glycogen storage disease, type V", include_descendants: false}
+    text_terms:
+      - "glycogen storage disease caused by mutation in PYGM"
+      - "glycogenosis due to muscle glycogen phosphorylase deficiency"
+      - "GSD due to muscle glycogen phosphorylase deficiency"
+      - "glycogen storage disease type 5"
+      - "glycogen storage disease type V"
+      - "glycogen storage disease V"
+      - "PYGM glycogen storage disease"
+      - "glycogenosis type 5"
+      - "glycogenosis type V"
+      - "McArdle disease"
+      - "Mcardle disease"
+      - "myophosphorylase deficiency"
+
+disjuncts:
+  - {id: d1, feature: f1, label: "glycogen storage disease V diagnosis codes"}

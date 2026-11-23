@@ -1,0 +1,94 @@
+# RAPID000004-fabry_L1_v1.1.yaml
+cp_name: RAPID000004-fabry_L1_v1.1
+schema_version: "0.1.1"
+title: "Fabry disease – Level 1"
+disease:
+  disease_entity_id: RAPID000004
+  mondo_id: MONDO:0010526
+  slug: fabry
+  name: "Fabry disease"
+  included_mondo_ids: [MONDO:0010526]
+level: L1
+search_mode: population
+provenance:
+  authored_by: "Freya B-P"
+  authored_date: "2026-11-23"
+  change_note: "SNOMED codes matched exactly, without descendants."
+  supersedes: RAPID000004-fabry_L1_v1.0
+expected_flag_rate:
+  basis: measured
+  source: "Orphanet prevalence, Mendelian curation record ece22be"
+  low_per_100k: 0.666
+  high_per_100k: 5.99
+notes: "Expected flag rate: ascertainment 10%-90% of true cases diagnosed and coded."
+
+features:
+  - id: f1
+    module: diagnostic_code
+    name: "Fabry disease diagnosis codes"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: ICD10CM, code: "E75.21", label: "Fabry (-Anderson) disease", include_descendants: true}
+      - {vocabulary: SNOMED, code: "16652001", label: "Fabry's disease", include_descendants: false}
+      - {vocabulary: SNOMED, code: "1003426008", label: "Glomerular disease due to Fabry disease (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "124464003", label: "Deficiency of alpha-galactosidase (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "190796008", label: "Alpha-galactosidase A deficiency (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "236536000", label: "Alpha-galactosidase A deficiency (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "274600000", label: "[EDTA] Fabry's disease associated with renal failure (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "838319005", label: "Autonomic neuropathy due to Fabry disease (disorder)", include_descendants: false}
+    text_terms:
+      - "Alpha-galactosidase A deficiency"
+      - "Anderson-Fabry disease"
+      - "Fabry disease"
+      - "Fabry's disease"
+  - id: f2
+    module: genetic_finding
+    name: "Pathogenic or likely pathogenic GLA variant"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: LOINC, code: "53037-8", label: "Genetic variation clinical significance [Imp]", include_descendants: false}
+    genetic:
+      gene_symbol: GLA
+      hgnc_id: HGNC:4296
+      interpretations:
+        - {vocabulary: LOINC, code: "LA6668-3", label: Pathogenic}
+        - {vocabulary: LOINC, code: "LA26332-9", label: "Likely pathogenic"}
+  - id: f3
+    module: medication
+    name: Lucerastat
+    specificity_tier: 1
+    codes:
+      - {vocabulary: RXNORM, code: "2039133", label: Lucerastat, include_descendants: true}
+  - id: f4
+    module: medication
+    name: "agalsidase alfa"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: RXNORM, code: "2691830", label: "agalsidase alfa", include_descendants: true}
+  - id: f5
+    module: medication
+    name: "agalsidase beta"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: RXNORM, code: "338817", label: "agalsidase beta", include_descendants: true}
+  - id: f6
+    module: medication
+    name: migalastat
+    specificity_tier: 1
+    codes:
+      - {vocabulary: RXNORM, code: "2054252", label: migalastat, include_descendants: true}
+  - id: f7
+    module: medication
+    name: "pegunigalsidase alfa"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: RXNORM, code: "2637446", label: "pegunigalsidase alfa", include_descendants: true}
+
+disjuncts:
+  - {id: d1, feature: f1, label: "Fabry disease diagnosis codes"}
+  - {id: d2, feature: f2, label: "Pathogenic or likely pathogenic GLA variant"}
+  - {id: d3, feature: f3, label: Lucerastat}
+  - {id: d4, feature: f4, label: "agalsidase alfa"}
+  - {id: d5, feature: f5, label: "agalsidase beta"}
+  - {id: d6, feature: f6, label: migalastat}
+  - {id: d7, feature: f7, label: "pegunigalsidase alfa"}

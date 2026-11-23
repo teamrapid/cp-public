@@ -1,0 +1,41 @@
+# RAPID000012-mps4b_L1_v1.1.yaml
+cp_name: RAPID000012-mps4b_L1_v1.1
+schema_version: "0.1.1"
+title: "mucopolysaccharidosis type 4B – Level 1"
+disease:
+  disease_entity_id: RAPID000012
+  mondo_id: MONDO:0009660
+  slug: mps4b
+  name: "mucopolysaccharidosis type 4B"
+  included_mondo_ids: [MONDO:0009660]
+level: L1
+search_mode: population
+provenance:
+  authored_by: "Freya B-P"
+  authored_date: "2026-11-23"
+  change_note: "SNOMED codes matched exactly, without descendants."
+  supersedes: RAPID000012-mps4b_L1_v1.0
+expected_flag_rate:
+  basis: measured
+  source: "Orphanet prevalence, Mendelian curation record ece22be"
+  low_per_100k: 0.0001
+  high_per_100k: 0.0009
+notes: "Expected flag rate: ascertainment 10%-90% of true cases diagnosed and coded."
+
+features:
+  - id: f1
+    module: diagnostic_code
+    name: "mucopolysaccharidosis type 4B diagnosis codes"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: ICD10CM, code: "E76.211", label: "Morquio B mucopolysaccharidoses", include_descendants: true}
+      - {vocabulary: SNOMED, code: "238044004", label: "Mucopolysaccharidosis, MPS-IV-B", include_descendants: false}
+      - {vocabulary: SNOMED, code: "254075008", label: "Mucopolysaccharidosis type IVB (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "33164006", label: "Mucopolysaccharidosis, MPS-IV-B (disorder)", include_descendants: false}
+    text_terms:
+      - "Morquio disease type B"
+      - "Morquio syndrome B"
+      - "mucopolysaccharidosis type IVB"
+
+disjuncts:
+  - {id: d1, feature: f1, label: "mucopolysaccharidosis type 4B diagnosis codes"}

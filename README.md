@@ -11,10 +11,18 @@ Computable Phenotype  -->  SQL/  -->  DataLoader/  -->  result.csv
 
 ```
 .
+├── cps/             # Computable Phenotype definitions (LinkML YAML)
+├── release-manifest.yaml  # Which CPs were released when
 ├── SQL/             # Computable Phenotype -> SQL translation
 ├── DataLoader/      # Runs the SQL and writes result.csv
 └── README.md
 ```
+
+## CPs
+
+One file per CP version: `cps/<disease-id>/<cp_name>.yaml`, e.g.
+`cps/RAPID000001-alport/RAPID000001-alport_L1_v1.1.yaml`. `release-manifest.yaml` records
+which CPs were released, and when.
 
 ## SQL
 

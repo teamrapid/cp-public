@@ -1,0 +1,51 @@
+# RAPID000011-mps4a_L1_v1.1.yaml
+cp_name: RAPID000011-mps4a_L1_v1.1
+schema_version: "0.1.1"
+title: "mucopolysaccharidosis type 4A – Level 1"
+disease:
+  disease_entity_id: RAPID000011
+  mondo_id: MONDO:0009659
+  slug: mps4a
+  name: "mucopolysaccharidosis type 4A"
+  included_mondo_ids: [MONDO:0009659]
+level: L1
+search_mode: population
+provenance:
+  authored_by: "Freya B-P"
+  authored_date: "2026-11-23"
+  change_note: "Genetic finding removed: the disease is recessive and one pathogenic variant also matches carriers. SNOMED codes matched exactly, without descendants."
+  supersedes: RAPID000011-mps4a_L1_v1.0
+expected_flag_rate:
+  basis: measured
+  source: "Orphanet prevalence, Mendelian curation record ece22be"
+  low_per_100k: 0.0029
+  high_per_100k: 0.0261
+notes: "Expected flag rate: ascertainment 10%-90% of true cases diagnosed and coded."
+
+features:
+  - id: f1
+    module: diagnostic_code
+    name: "mucopolysaccharidosis type 4A diagnosis codes"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: ICD10CM, code: "E76.210", label: "Morquio A mucopolysaccharidoses", include_descendants: true}
+      - {vocabulary: SNOMED, code: "7259005", label: "Mucopolysaccharidosis, MPS-IV-A", include_descendants: false}
+      - {vocabulary: SNOMED, code: "124449003", label: "Deficiency of N-acetylgalactosamine-6-sulfatase (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "130197005", label: "Deficiency of N-acetylgalactosamine-6-sulfatase (finding)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "254074007", label: "Mucopolysaccharidosis type IVA (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "78856008", label: "Deficiency of N-acetylgalactosamine-6-sulfatase (disorder)", include_descendants: false}
+    text_terms:
+      - "Morquio disease type A"
+      - "mucopolysaccharidosis type 4A"
+      - "N-acetylgalactosamine-6-sulfate sulfatase deficiency"
+      - "GALNS deficiency"
+  - id: f2
+    module: medication
+    name: "elosulfase alfa"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: RXNORM, code: "1489914", label: "elosulfase alfa", include_descendants: true}
+
+disjuncts:
+  - {id: d1, feature: f1, label: "mucopolysaccharidosis type 4A diagnosis codes"}
+  - {id: d2, feature: f2, label: "elosulfase alfa"}

@@ -1,0 +1,58 @@
+# RAPID000001-alport_L1_v1.1.yaml
+cp_name: RAPID000001-alport_L1_v1.1
+schema_version: "0.1.1"
+title: "Alport syndrome – Level 1"
+disease:
+  disease_entity_id: RAPID000001
+  mondo_id: MONDO:0018965
+  slug: alport
+  name: "Alport syndrome"
+  included_mondo_ids:
+    - MONDO:0018965
+    - MONDO:0007086
+    - MONDO:0008762
+    - MONDO:0010520
+    - MONDO:0957811
+    - MONDO:0958104
+level: L1
+search_mode: population
+provenance:
+  authored_by: "Freya B-P"
+  authored_date: "2026-11-23"
+  change_note: "SNOMED codes matched exactly, without descendants."
+  supersedes: RAPID000001-alport_L1_v1.0
+expected_flag_rate:
+  basis: measured
+  source: "Orphanet prevalence, Mendelian curation record ece22be"
+  low_per_100k: 0.19
+  high_per_100k: 1.71
+notes: "Expected flag rate: ascertainment 10%-90% of true cases diagnosed and coded."
+
+features:
+  - id: f1
+    module: diagnostic_code
+    name: "Alport syndrome diagnosis codes"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: ICD10CM, code: "Q87.81", label: "Alport syndrome", include_descendants: true}
+      - {vocabulary: SNOMED, code: "717766000", label: "Alport syndrome autosomal dominant", include_descendants: false}
+      - {vocabulary: SNOMED, code: "717767009", label: "Alport syndrome autosomal recessive", include_descendants: false}
+      - {vocabulary: SNOMED, code: "717768004", label: "Alport syndrome X-linked", include_descendants: false}
+      - {vocabulary: SNOMED, code: "1148887009", label: "Disorder of glomerulus due to Alport syndrome (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "274570008", label: "[EDTA] Hereditary nephritis with nerve deafness (Alport's Syndrome) associated with renal failure (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "726106004", label: "X-linked diffuse leiomyomatosis with Alport syndrome (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "770414008", label: "Alport syndrome (disorder)", include_descendants: false}
+    text_terms:
+      - "Alport syndrome 1, X-linked, X-linked dominant"
+      - "Alport syndrome 2, autosomal recessive"
+      - "Alport syndrome 3, autosomal dominant"
+      - "Alport syndrome, autosomal dominant"
+      - "Alport syndrome, autosomal recessive"
+      - "Alport syndrome, X-linked"
+      - "X-linked Alport syndrome"
+      - "Alport deafness-nephropathy"
+      - "Alport syndrome"
+      - "Alport's syndrome"
+
+disjuncts:
+  - {id: d1, feature: f1, label: "Alport syndrome diagnosis codes"}
