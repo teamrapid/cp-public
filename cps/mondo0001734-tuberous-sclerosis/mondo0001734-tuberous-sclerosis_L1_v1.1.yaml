@@ -1,0 +1,59 @@
+# mondo0001734-tuberous-sclerosis_L1_v1.1.yaml
+cp_name: mondo0001734-tuberous-sclerosis_L1_v1.1
+schema_version: "0.1.1"
+title: "tuberous sclerosis – Level 1"
+disease:
+  mondo_id: MONDO:0001734
+  slug: tuberous-sclerosis
+  name: "tuberous sclerosis"
+  included_mondo_ids: [MONDO:0001734, MONDO:0008612, MONDO:0013199]
+level: L1
+search_mode: population
+provenance:
+  authored_by: "Freya B-P"
+  authored_date: "2026-12-03"
+  change_note: "SNOMED codes matched exactly, without descendants."
+  supersedes: mondo0001734-tuberous-sclerosis_L1_v1.0
+expected_flag_rate:
+  basis: class_band
+  source: "Orphanet prevalence, Mendelian curation record 066d0f8"
+  low_per_100k: 0.1
+  high_per_100k: 8.1
+notes: "Expected flag rate: ascertainment 10%-90% of true cases diagnosed and coded."
+
+features:
+  - id: f1
+    module: diagnostic_code
+    name: "tuberous sclerosis diagnosis codes"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: ICD10CM, code: "Q85.1", label: "Tuberous sclerosis", include_descendants: true}
+      - {vocabulary: SNOMED, code: "7199000", label: "Tuberous sclerosis syndrome", include_descendants: false}
+      - {vocabulary: SNOMED, code: "157027006", label: "Tuberous sclerosis (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "233718008", label: "Pulmonary tuberous sclerosis (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "254243001", label: "Ash leaf spot, tuberous sclerosis (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "36025004", label: "Fibrous skin tumor of tuberous sclerosis (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "403823001", label: "Periungual fibroma in tuberous sclerosis (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "707433009", label: "Lymphangioleiomyomatosis due to tuberous sclerosis syndrome (disorder)", include_descendants: false}
+    text_terms:
+      - "tuberous sclerosis caused by mutation in TSC1"
+      - "tuberous sclerosis type 1"
+      - "tuberous sclerosis type 2"
+      - "TSC1 tuberous sclerosis"
+      - "TSC1-related tuberous sclerosis"
+      - "TSC2-related tuberous sclerosis"
+      - "tuberous sclerosis 1"
+      - "tuberous sclerosis 2"
+      - "tuberous sclerosis complex"
+      - "tuberous sclerosis syndrome"
+      - "Bourneville disease"
+      - "Bourneville syndrome"
+      - "Bourneville's disease"
+      - "Bourneville's syndrome"
+      - "tuberous sclerosis"
+      - "tuberous sclerosis-1"
+      - "tuberous sclerosis-2"
+      - epiloia
+
+disjuncts:
+  - {id: d1, feature: f1, label: "tuberous sclerosis diagnosis codes"}

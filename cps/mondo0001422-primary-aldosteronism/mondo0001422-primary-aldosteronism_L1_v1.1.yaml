@@ -1,0 +1,91 @@
+# mondo0001422-primary-aldosteronism_L1_v1.1.yaml
+cp_name: mondo0001422-primary-aldosteronism_L1_v1.1
+schema_version: "0.1.1"
+title: "primary aldosteronism – Level 1"
+disease:
+  mondo_id: MONDO:0001422
+  slug: primary-aldosteronism
+  name: "primary aldosteronism"
+  included_mondo_ids:
+    - MONDO:0001422
+    - MONDO:0016504
+    - MONDO:0016505
+    - MONDO:0016506
+    - MONDO:0016525
+    - MONDO:0007080
+    - MONDO:0011576
+    - MONDO:0013359
+    - MONDO:0014200
+    - MONDO:0014875
+level: L1
+search_mode: population
+provenance:
+  authored_by: "Freya B-P"
+  authored_date: "2026-12-03"
+  change_note: "SNOMED codes matched exactly, without descendants."
+  supersedes: mondo0001422-primary-aldosteronism_L1_v1.0
+expected_flag_rate:
+  basis: none
+  source: "Orphanet prevalence, Mendelian curation record 066d0f8"
+notes: "Expected flag rate: no upper bound: 9 member(s) nest inside another and were not counted separately; no rate for primary aldosteronism, and no ancestor narrow enough to bound it carries one either."
+
+features:
+  - id: f1
+    module: diagnostic_code
+    name: "primary aldosteronism diagnosis codes"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: ICD10CM, code: "E26.0", label: "Primary hyperaldosteronism", include_descendants: false}
+      - {vocabulary: ICD10CM, code: "E26.01", label: "Conn's syndrome", include_descendants: true}
+      - {vocabulary: ICD10CM, code: "E26.02", label: "Glucocorticoid-remediable aldosteronism", include_descendants: true}
+      - {vocabulary: ICD10CM, code: "E26.09", label: "Other primary hyperaldosteronism", include_descendants: true}
+      - {vocabulary: SNOMED, code: "190507007", label: "Primary aldosteronism", include_descendants: false}
+      - {vocabulary: SNOMED, code: "703231005", label: "Familial hyperaldosteronism", include_descendants: false}
+      - {vocabulary: SNOMED, code: "703233008", label: "Familial hyperaldosteronism type 2", include_descendants: false}
+      - {vocabulary: SNOMED, code: "703234002", label: "Familial hyperaldosteronism type 3", include_descendants: false}
+      - {vocabulary: SNOMED, code: "715868005", label: "Primary unilateral adrenal hyperplasia", include_descendants: false}
+      - {vocabulary: SNOMED, code: "1074009", label: "Glucocorticoid-responsive primary aldosteronism (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "1351276005", label: "Familial hyperaldosteronism type 4 (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "13536004", label: "Primary aldosteronism (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "237741001", label: "Primary hyperaldosteronism due to adrenal adenoma (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "237742008", label: "Primary hyperaldosteronism due to hyperplasia (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "237743003", label: "Glucocorticoid-suppressible hyperaldosteronism (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "257242002", label: "Aldosteronism due to neoplasm of the adrenal cortex (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "258117004", label: "Idiopathic aldosteronism (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "69194003", label: "Aldosteronism with nodular hyperplasia of adrenal cortex (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "703232003", label: "Familial hyperaldosteronism type 1 (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "703306007", label: "Primary hyperaldosteronism due to aldosterone-secreting malignant neoplasm of adrenal gland (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "768470007", label: "Aldosterone-producing adenoma (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "778064009", label: "Ectopic aldosterone-producing neoplasm (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "789063000", label: "Primary hyperaldosteronism, seizures, neurological abnormalities syndrome (disorder)", include_descendants: false}
+    text_terms:
+      - "aldosterone-secreting adenoma with seizures and neurological abnormalities"
+      - "complex neurodevelopmental disorder with or without aldosteronism"
+      - "Conn adenoma with seizures and neurological abnormalities"
+      - "APA with seizures and neurological abnormalities"
+      - "primary aldosteronism, seizures, and neurologic abnormalities"
+      - "aldosterone producing adrenal cortex adenoma"
+      - "aldosterone producing adrenal cortical adenoma"
+      - "hyperaldosteronism, familial, type IV; HALD4"
+      - "aldosterone-producing adrenal cortex adenoma"
+      - "familial hyperaldosteronism type 1"
+      - "familial hyperaldosteronism type 2"
+      - "familial hyperaldosteronism type 3"
+      - "familial hyperaldosteronism type IV"
+      - "hyperaldosteronism, familial, type IV"
+      - "Pure aldosterone-producing adrenocortical carcinoma"
+      - "Pure aldosterone-secreting adrenocortical carcinoma"
+      - "Extra-adrenal aldosterone-producing tumor"
+      - "Extra-adrenal aldosterone-producing tumour"
+      - "aldosteronism, glucocorticoid-remediable"
+      - "Conn syndrome"
+      - "Conn's syndrome"
+      - "dexamethasone-sensitive hypertension"
+      - "genetic hyperaldosteronism"
+      - "glucocorticoid-remediable aldosteronism"
+      - "hereditary hyperaldosteronism"
+      - "primary aldosteronism"
+      - "primary hyperaldosteronism"
+
+disjuncts:
+  - {id: d1, feature: f1, label: "primary aldosteronism diagnosis codes"}

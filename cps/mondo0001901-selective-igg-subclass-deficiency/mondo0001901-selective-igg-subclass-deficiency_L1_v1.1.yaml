@@ -1,0 +1,39 @@
+# mondo0001901-selective-igg-subclass-deficiency_L1_v1.1.yaml
+cp_name: mondo0001901-selective-igg-subclass-deficiency_L1_v1.1
+schema_version: "0.1.1"
+title: "selective IgG subclass deficiency – Level 1"
+disease:
+  mondo_id: MONDO:0001901
+  slug: selective-igg-subclass-deficiency
+  name: "selective IgG subclass deficiency"
+  included_mondo_ids: [MONDO:0001901]
+level: L1
+search_mode: population
+provenance:
+  authored_by: "Freya B-P"
+  authored_date: "2026-12-03"
+  change_note: "SNOMED codes matched exactly, without descendants."
+  supersedes: mondo0001901-selective-igg-subclass-deficiency_L1_v1.0
+expected_flag_rate:
+  basis: none
+  source: "Orphanet prevalence, Mendelian curation record 066d0f8"
+notes: "Expected flag rate: no upper bound: no rate for selective IgG subclass deficiency, and no ancestor narrow enough to bound it carries one either; no prevalence estimate."
+
+features:
+  - id: f1
+    module: diagnostic_code
+    name: "selective IgG subclass deficiency diagnosis codes"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: ICD10CM, code: "D80.3", label: "Selective deficiency of immunoglobulin G [IgG] subclasses", include_descendants: true}
+      - {vocabulary: SNOMED, code: "123785006", label: "Immunoglobulin G subclass deficiency (finding)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "234546001", label: "Immunoglobulin G2 deficiency (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "234547005", label: "Combined immunoglobulin G2 and G4 deficiency (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "234548000", label: "Immunoglobulin G3 deficiency (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "234549008", label: "Immunoglobulin G4 deficiency (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "234550008", label: "Immunoglobulin G1 deficiency (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "840472009", label: "Deficiency of immunoglobulin A with immunoglobulin G subclass deficiency (disorder)", include_descendants: false}
+    text_terms: ["selective Immunoglobulin G subclass deficiency"]
+
+disjuncts:
+  - {id: d1, feature: f1, label: "selective IgG subclass deficiency diagnosis codes"}

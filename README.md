@@ -24,6 +24,9 @@ One file per CP version: `cps/<disease-id>/<cp_name>.yaml`, e.g.
 `cps/RAPID000001-alport/RAPID000001-alport_L1_v1.1.yaml`. `release-manifest.yaml` records
 which CPs were released, and when.
 
+The `mondo…` CPs are batch 0, the October 2026 test batch. They predate RAPID disease
+entity ids, so they have no `disease_entity_id` and don't validate against the current schema.
+
 ## SQL
 
 Contains the SQL generated from each Computable Phenotype definition.

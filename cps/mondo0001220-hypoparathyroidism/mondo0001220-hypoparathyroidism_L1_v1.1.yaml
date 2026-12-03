@@ -1,0 +1,108 @@
+# mondo0001220-hypoparathyroidism_L1_v1.1.yaml
+cp_name: mondo0001220-hypoparathyroidism_L1_v1.1
+schema_version: "0.1.1"
+title: "hypoparathyroidism – Level 1"
+disease:
+  mondo_id: MONDO:0001220
+  slug: hypoparathyroidism
+  name: hypoparathyroidism
+  included_mondo_ids:
+    - MONDO:0001220
+    - MONDO:0015357
+    - MONDO:0016165
+    - MONDO:0018242
+    - MONDO:0016390
+    - MONDO:0007796
+    - MONDO:0018543
+    - MONDO:0020798
+    - MONDO:0010618
+    - MONDO:0011013
+    - MONDO:0014146
+    - MONDO:0016000
+level: L1
+search_mode: population
+provenance:
+  authored_by: "Freya B-P"
+  authored_date: "2026-12-03"
+  change_note: "SNOMED codes matched exactly, without descendants."
+  supersedes: mondo0001220-hypoparathyroidism_L1_v1.0
+expected_flag_rate:
+  basis: measured
+  source: "Orphanet prevalence, Mendelian curation record 066d0f8"
+  low_per_100k: 0.39
+  high_per_100k: 3.51
+notes: "Expected flag rate: ascertainment 10%-90% of true cases diagnosed and coded."
+
+features:
+  - id: f1
+    module: diagnostic_code
+    name: "hypoparathyroidism diagnosis codes"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: ICD10CM, code: "E20", label: Hypoparathyroidism, include_descendants: false}
+      - {vocabulary: ICD10CM, code: "E20.8", label: "Other hypoparathyroidism", include_descendants: false}
+      - {vocabulary: ICD10CM, code: "E20.0", label: "Idiopathic hypoparathyroidism", include_descendants: true}
+      - {vocabulary: ICD10CM, code: "E20.81", label: "Hypoparathyroidism due to impaired parathyroid hormone secretion", include_descendants: false}
+      - {vocabulary: ICD10CM, code: "E20.810", label: "Autosomal dominant hypocalcemia", include_descendants: true}
+      - {vocabulary: ICD10CM, code: "E20.811", label: "Secondary hypoparathyroidism in diseases classified elsewhere", include_descendants: true}
+      - {vocabulary: ICD10CM, code: "E20.812", label: "Autoimmune hypoparathyroidism", include_descendants: true}
+      - {vocabulary: ICD10CM, code: "E20.818", label: "Other specified hypoparathyroidism due to impaired parathyroid hormone secretion", include_descendants: true}
+      - {vocabulary: ICD10CM, code: "E20.819", label: "Hypoparathyroidism due to impaired parathyroid hormone secretion, unspecified", include_descendants: true}
+      - {vocabulary: ICD10CM, code: "E20.89", label: "Other specified hypoparathyroidism", include_descendants: true}
+      - {vocabulary: ICD10CM, code: "E20.9", label: "Hypoparathyroidism, unspecified", include_descendants: true}
+      - {vocabulary: SNOMED, code: "237657009", label: "Hypoparathyroidism - autosomal dominant", include_descendants: false}
+      - {vocabulary: SNOMED, code: "36976004", label: Hypoparathyroidism, include_descendants: false}
+      - {vocabulary: SNOMED, code: "711152006", label: "Autosomal dominant hypocalcaemia", include_descendants: false}
+      - {vocabulary: SNOMED, code: "725036000", label: "Familial isolated hypoparathyroidism", include_descendants: false}
+      - {vocabulary: SNOMED, code: "75316000", label: "Autoimmune hypoparathyroidism", include_descendants: false}
+      - {vocabulary: SNOMED, code: "1217515007", label: "Autosomal dominant familial isolated hypoparathyroidism (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "1217517004", label: "Autosomal recessive familial isolated hypoparathyroidism (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "190456005", label: "Idiopathic hypoparathyroidism (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "237654002", label: "Idiopathic hypoparathyroidism (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "237655001", label: "X-linked hypoparathyroidism (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "26267006", label: "Isolated persistent neonatal hypoparathyroidism (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "63981007", label: "Neonatal hypoparathyroidism (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "717893006", label: "Cataract due to idiopathic hypoparathyroidism (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "717895004", label: "Hypoparathyroidism due to impaired parathormone secretion (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "717897007", label: "Hereditary isolated hypoparathyroidism due to agenesis of parathyroid gland (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "717898002", label: "Hereditary isolated hypoparathyroidism due to impaired parathormone secretion (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "717903003", label: "Secondary hypoparathyroidism (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "88760006", label: "Isolated late onset hypoparathyroidism (disorder)", include_descendants: false}
+    text_terms:
+      - "autosomal dominant hypocalcemia caused by mutation in CASR"
+      - "hypocalcemia, autosomal dominant, with Bartter syndrome"
+      - "autosomal dominant hypocalcemia type 1"
+      - "autosomal dominant hypocalcemia type 2"
+      - "hypocalcemia, autosomal dominant type 1"
+      - "hypocalcemia, autosomal dominant type 2"
+      - "CASR autosomal dominant hypocalcemia"
+      - "hypoparathyroidism, familial isolated 1"
+      - "hypoparathyroidism, familial isolated 2"
+      - "hypoparathyroidism, familial isolated, 2"
+      - "autoimmune hypoparathyroidism (disease)"
+      - "Familial Isolated Hypoparathyroidism"
+      - "familial isolated hypoparathyroidism"
+      - "hypocalcemia, autosomal dominant"
+      - "hypoparathyroidism familial isolated"
+      - "hypoparathyroidism, familial isolated"
+      - "AD hypocalcemia"
+      - "autoimmune hypoparathyroidism"
+      - "genetic hypoparathyroidism"
+      - "hypoparathyroidism, familial"
+      - "X-linked hypoparathyroidism"
+  - id: f2
+    module: genetic_finding
+    name: "Pathogenic or likely pathogenic PTH variant"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: LOINC, code: "53037-8", label: "Genetic variation clinical significance [Imp]", include_descendants: false}
+    genetic:
+      gene_symbol: PTH
+      hgnc_id: HGNC:9606
+      interpretations:
+        - {vocabulary: LOINC, code: "LA6668-3", label: Pathogenic}
+        - {vocabulary: LOINC, code: "LA26332-9", label: "Likely pathogenic"}
+
+disjuncts:
+  - {id: d1, feature: f1, label: "hypoparathyroidism diagnosis codes"}
+  - {id: d2, feature: f2, label: "Pathogenic or likely pathogenic PTH variant"}

@@ -1,0 +1,49 @@
+# mondo0000188-glut1-deficiency-syndrome_L1_v1.1.yaml
+cp_name: mondo0000188-glut1-deficiency-syndrome_L1_v1.1
+schema_version: "0.1.1"
+title: "GLUT1 deficiency syndrome – Level 1"
+disease:
+  mondo_id: MONDO:0000188
+  slug: glut1-deficiency-syndrome
+  name: "GLUT1 deficiency syndrome"
+  included_mondo_ids: [MONDO:0000188, MONDO:0011724, MONDO:0012805]
+level: L1
+search_mode: population
+provenance:
+  authored_by: "Freya B-P"
+  authored_date: "2026-12-03"
+  change_note: "SNOMED codes matched exactly, without descendants."
+  supersedes: mondo0000188-glut1-deficiency-syndrome_L1_v1.0
+expected_flag_rate:
+  basis: measured
+  source: "Orphanet prevalence, Mendelian curation record 066d0f8"
+  low_per_100k: 0.0538
+  high_per_100k: 0.484
+notes: "Expected flag rate: ascertainment 10%-90% of true cases diagnosed and coded."
+
+features:
+  - id: f1
+    module: diagnostic_code
+    name: "GLUT1 deficiency syndrome diagnosis codes"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: ICD10CM, code: "E74.810", label: "Glucose transporter protein type 1 deficiency", include_descendants: true}
+      - {vocabulary: SNOMED, code: "445252005", label: "Glucose transporter protein type 1 deficiency syndrome (disorder)", include_descendants: false}
+    text_terms:
+      - "childhood onset GLUT1 deficiency syndrome type 2"
+      - "GLUT1 deficiency syndrome 1, infantile onset, severe"
+      - "childhood onset GLUT1 deficiency syndrome 2"
+      - "Glucose Transporter Type 1 Deficiency Syndrome"
+      - "GLUT1 deficiency syndrome 2, childhood onset"
+      - "encephalopathy due to GLUT1 deficiency"
+      - "glucose transporter type 1 deficiency"
+      - "GLUT1 deficiency syndrome type 1"
+      - "GLUT1 deficiency syndrome type 2"
+      - "De Vivo disease"
+      - "glut-1 deficiency syndrome"
+      - "GLUT1 deficiency syndrome"
+      - GLUT1-DS
+      - PxMD-SLC2A1
+
+disjuncts:
+  - {id: d1, feature: f1, label: "GLUT1 deficiency syndrome diagnosis codes"}

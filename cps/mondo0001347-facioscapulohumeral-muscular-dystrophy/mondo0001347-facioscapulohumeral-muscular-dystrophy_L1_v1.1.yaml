@@ -1,0 +1,52 @@
+# mondo0001347-facioscapulohumeral-muscular-dystrophy_L1_v1.1.yaml
+cp_name: mondo0001347-facioscapulohumeral-muscular-dystrophy_L1_v1.1
+schema_version: "0.1.1"
+title: "facioscapulohumeral muscular dystrophy – Level 1"
+disease:
+  mondo_id: MONDO:0001347
+  slug: facioscapulohumeral-muscular-dystrophy
+  name: "facioscapulohumeral muscular dystrophy"
+  included_mondo_ids: [MONDO:0001347, MONDO:0008030, MONDO:0008031, MONDO:0030354, MONDO:0030355]
+level: L1
+search_mode: population
+provenance:
+  authored_by: "Freya B-P"
+  authored_date: "2026-12-03"
+  change_note: "SNOMED codes matched exactly, without descendants."
+  supersedes: mondo0001347-facioscapulohumeral-muscular-dystrophy_L1_v1.0
+expected_flag_rate:
+  basis: measured
+  source: "Orphanet prevalence, Mendelian curation record 066d0f8"
+  low_per_100k: 0.2
+  high_per_100k: 10.8
+notes: "Expected flag rate: ascertainment 10%-90% of true cases diagnosed and coded."
+
+features:
+  - id: f1
+    module: diagnostic_code
+    name: "facioscapulohumeral muscular dystrophy diagnosis codes"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: ICD10CM, code: "G71.02", label: "Facioscapulohumeral muscular dystrophy", include_descendants: true}
+      - {vocabulary: SNOMED, code: "399091004", label: "Facioscapulohumeral muscular dystrophy", include_descendants: false}
+      - {vocabulary: SNOMED, code: "56096001", label: "Facioscapulohumeral muscular dystrophy (disorder)", include_descendants: false}
+    text_terms:
+      - "facioscapulohumeral muscular dystrophy caused by mutation in SMCHD1"
+      - "facioscapulohumeral muscular dystrophy 4, digenic, digenic dominant"
+      - "fascioscapulohumeral muscular dystrophy 2, digenic, digenic dominant"
+      - "facioscapulohumeral muscular dystrophy 3, digenic"
+      - "facioscapulohumeral muscular dystrophy 4, digenic"
+      - "facioscapulohumeral muscular dystrophy type 1"
+      - "facioscapulohumeral muscular dystrophy type 2"
+      - "muscular dystrophy, facioscapulohumeral, type 1A"
+      - "facioscapulohumeral muscular dystrophy 1"
+      - "facioscapulohumeral muscular dystrophy 1A"
+      - "facioscapulohumeral muscular dystrophy 2"
+      - "SMCHD1 facioscapulohumeral muscular dystrophy"
+      - "facioscapulohumeral muscular dystrophy"
+      - "Landouzy-Dejerine muscular dystrophy"
+      - "facioscapulohumeral dystrophy"
+      - "FSH dystrophy"
+
+disjuncts:
+  - {id: d1, feature: f1, label: "facioscapulohumeral muscular dystrophy diagnosis codes"}

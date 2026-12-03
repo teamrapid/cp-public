@@ -1,0 +1,164 @@
+# mondo0001117-methemoglobinemia_L1_v1.1.yaml
+cp_name: mondo0001117-methemoglobinemia_L1_v1.1
+schema_version: "0.1.1"
+title: "methemoglobinemia – Level 1"
+disease:
+  mondo_id: MONDO:0001117
+  slug: methemoglobinemia
+  name: methemoglobinemia
+  included_mondo_ids:
+    - MONDO:0001117
+    - MONDO:0018963
+    - MONDO:0009604
+    - MONDO:0009605
+    - MONDO:0009606
+    - MONDO:0018023
+    - MONDO:0020835
+level: L1
+search_mode: population
+provenance:
+  authored_by: "Freya B-P"
+  authored_date: "2026-12-03"
+  change_note: "SNOMED codes matched exactly, without descendants."
+  supersedes: mondo0001117-methemoglobinemia_L1_v1.0
+expected_flag_rate:
+  basis: none
+  source: "Orphanet prevalence, Mendelian curation record 066d0f8"
+notes: "Expected flag rate: no upper bound: 6 member(s) nest inside another and were not counted separately; no rate for methemoglobinemia, and no ancestor narrow enough to bound it carries one either."
+
+features:
+  - id: f1
+    module: diagnostic_code
+    name: "methemoglobinemia diagnosis codes"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: ICD10CM, code: "D74", label: Methemoglobinemia, include_descendants: false}
+      - {vocabulary: ICD10CM, code: "D74.0", label: "Congenital methemoglobinemia", include_descendants: true}
+      - {vocabulary: ICD10CM, code: "D74.9", label: "Methemoglobinemia, unspecified", include_descendants: true}
+      - {vocabulary: SNOMED, code: "234397008", label: "Methaemoglobin reductase deficiency", include_descendants: false}
+      - {vocabulary: SNOMED, code: "267550008", label: "Congenital methaemoglobinaemia", include_descendants: false}
+      - {vocabulary: SNOMED, code: "38959009", label: Methaemoglobinaemia, include_descendants: false}
+      - {vocabulary: SNOMED, code: "74912001", label: "Haemoglobin M disease", include_descendants: false}
+      - {vocabulary: SNOMED, code: "123768009", label: "Hereditary methemoglobinemia, enzymatic type (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "124184009", label: "Deficiency of cytochrome-b>5< reductase (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "191387003", label: "Congenital methaemoglobinaemia (& [abnormal methaemoglobins] or [defective methaemoglobin-reducing system] (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "191389000", label: "Idiopathic methemoglobinemia (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "234395000", label: "Congenital methemoglobinaema with defective methemoglobin-reducing system (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "234396004", label: "Congenital methemoglobinemia with abnormal methemoglobins (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "57020009", label: "Stokvis' disease (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "767497003", label: "Autosomal recessive congenital methemoglobinemia (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "767498008", label: "Autosomal recessive congenital methemoglobinemia type II (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "767499000", label: "Autosomal recessive congenital methemoglobinemia type I (disorder)", include_descendants: false}
+    text_terms:
+      - "methemoglobinemia due to deficiency of methemoglobin reductase"
+      - "methemoglobinemia caused by mutation in CYB5A"
+      - "autosomal recessive methemoglobinemia"
+      - "methemoglobin reductase deficiency"
+      - "methemoglobinemia type 4"
+      - "methemoglobinemia, alpha type"
+      - "methemoglobinemia, beta type"
+      - "methemoglobinemia, type I"
+      - "methemoglobinemia, type II"
+      - "congenital methemoglobinemia"
+      - "CYB5A methemoglobinemia"
+      - "hereditary methemoglobinemia"
+      - methemoglobinemias
+  - id: f2
+    module: diagnostic_test
+    name: "Cytochrome b5 reductase, below the reference range"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: LOINC, code: "109634-6", label: "Cytochrome B5 reductase [Measurement] in Red Blood Cells", include_descendants: false}
+      - {vocabulary: LOINC, code: "32703-1", label: "Cytochrome B5 reductase [Enzymatic activity/mass] in Red Blood Cells", include_descendants: false}
+    result:
+      kind: numeric
+      operator: below_ref_low
+  - id: f3
+    module: diagnostic_test
+    name: "Hemoglobin M, positive"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: LOINC, code: "53224-2", label: "Hemoglobin M [Presence] in Blood", include_descendants: false}
+    result:
+      kind: qualitative
+      value_concepts:
+        - {vocabulary: LOINC, code: "LA9633-4", label: Present}
+        - {vocabulary: SNOMED, code: "52101004", label: Present}
+        - {vocabulary: LOINC, code: "LA6576-8", label: Positive}
+        - {vocabulary: SNOMED, code: "10828004", label: Positive}
+        - {vocabulary: LOINC, code: "LA11882-0", label: Detected}
+  - id: f4
+    module: diagnostic_test
+    name: "Hemoglobin M-Boston, positive"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: LOINC, code: "4606-0", label: "Hemoglobin M - Boston [Presence] in Blood", include_descendants: false}
+    result:
+      kind: qualitative
+      value_concepts:
+        - {vocabulary: LOINC, code: "LA9633-4", label: Present}
+        - {vocabulary: SNOMED, code: "52101004", label: Present}
+        - {vocabulary: LOINC, code: "LA6576-8", label: Positive}
+        - {vocabulary: SNOMED, code: "10828004", label: Positive}
+        - {vocabulary: LOINC, code: "LA11882-0", label: Detected}
+  - id: f5
+    module: diagnostic_test
+    name: "Hemoglobin M-Hyde park, positive"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: LOINC, code: "4607-8", label: "Hemoglobin M - Hyde Park [Presence] in Blood", include_descendants: false}
+    result:
+      kind: qualitative
+      value_concepts:
+        - {vocabulary: LOINC, code: "LA9633-4", label: Present}
+        - {vocabulary: SNOMED, code: "52101004", label: Present}
+        - {vocabulary: LOINC, code: "LA6576-8", label: Positive}
+        - {vocabulary: SNOMED, code: "10828004", label: Positive}
+        - {vocabulary: LOINC, code: "LA11882-0", label: Detected}
+  - id: f6
+    module: diagnostic_test
+    name: "Hemoglobin M-Iwate, positive"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: LOINC, code: "4608-6", label: "Hemoglobin M - Iwate [Presence] in Blood", include_descendants: false}
+    result:
+      kind: qualitative
+      value_concepts:
+        - {vocabulary: LOINC, code: "LA9633-4", label: Present}
+        - {vocabulary: SNOMED, code: "52101004", label: Present}
+        - {vocabulary: LOINC, code: "LA6576-8", label: Positive}
+        - {vocabulary: SNOMED, code: "10828004", label: Positive}
+        - {vocabulary: LOINC, code: "LA11882-0", label: Detected}
+  - id: f7
+    module: diagnostic_test
+    name: "Hemoglobin M-Milwaukee, positive"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: LOINC, code: "4609-4", label: "Hemoglobin M - Milwaukee [Presence] in Blood", include_descendants: false}
+    result:
+      kind: qualitative
+      value_concepts:
+        - {vocabulary: LOINC, code: "LA9633-4", label: Present}
+        - {vocabulary: SNOMED, code: "52101004", label: Present}
+        - {vocabulary: LOINC, code: "LA6576-8", label: Positive}
+        - {vocabulary: SNOMED, code: "10828004", label: Positive}
+        - {vocabulary: LOINC, code: "LA11882-0", label: Detected}
+  - id: f8
+    module: diagnostic_test
+    name: "Hemoglobin M/Hemoglobin.total, above the reference range"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: LOINC, code: "51614-6", label: "Hemoglobin M/Hemoglobin.total in Blood", include_descendants: false}
+    result:
+      kind: numeric
+      operator: above_ref_high
+
+disjuncts:
+  - {id: d1, feature: f1, label: "methemoglobinemia diagnosis codes"}
+  - {id: d2, feature: f2, label: "Cytochrome b5 reductase, below the reference range"}
+  - {id: d3, feature: f3, label: "Hemoglobin M, positive"}
+  - {id: d4, feature: f4, label: "Hemoglobin M-Boston, positive"}
+  - {id: d5, feature: f5, label: "Hemoglobin M-Hyde park, positive"}
+  - {id: d6, feature: f6, label: "Hemoglobin M-Iwate, positive"}
+  - {id: d7, feature: f7, label: "Hemoglobin M-Milwaukee, positive"}
+  - {id: d8, feature: f8, label: "Hemoglobin M/Hemoglobin.total, above the reference range"}

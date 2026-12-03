@@ -1,0 +1,84 @@
+# mondo0001586-mucopolysaccharidosis-type-1_L1_v1.1.yaml
+cp_name: mondo0001586-mucopolysaccharidosis-type-1_L1_v1.1
+schema_version: "0.1.1"
+title: "mucopolysaccharidosis type 1 – Level 1"
+disease:
+  mondo_id: MONDO:0001586
+  slug: mucopolysaccharidosis-type-1
+  name: "mucopolysaccharidosis type 1"
+  included_mondo_ids: [MONDO:0001586, MONDO:0011758, MONDO:0011759, MONDO:0011760]
+level: L1
+search_mode: population
+provenance:
+  authored_by: "Freya B-P"
+  authored_date: "2026-12-03"
+  change_note: "SNOMED codes matched exactly, without descendants."
+  supersedes: mondo0001586-mucopolysaccharidosis-type-1_L1_v1.0
+expected_flag_rate:
+  basis: measured
+  source: "Orphanet prevalence, Mendelian curation record 066d0f8"
+  low_per_100k: 0.034
+  high_per_100k: 0.306
+notes: "Expected flag rate: ascertainment 10%-90% of true cases diagnosed and coded."
+
+features:
+  - id: f1
+    module: diagnostic_code
+    name: "mucopolysaccharidosis type 1 diagnosis codes"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: ICD10CM, code: "E76.0", label: "Mucopolysaccharidosis, type I", include_descendants: false}
+      - {vocabulary: ICD10CM, code: "E76.02", label: "Hurler-Scheie syndrome", include_descendants: true}
+      - {vocabulary: ICD10CM, code: "E76.01", label: "Hurler's syndrome", include_descendants: true}
+      - {vocabulary: ICD10CM, code: "E76.03", label: "Scheie's syndrome", include_descendants: true}
+      - {vocabulary: SNOMED, code: "26745009", label: "Mucopolysaccharidosis, MPS-I-H/S", include_descendants: false}
+      - {vocabulary: SNOMED, code: "65327002", label: "Mucopolysaccharidosis, MPS-I-H", include_descendants: false}
+      - {vocabulary: SNOMED, code: "73123008", label: "Mucopolysaccharidosis, MPS-I-S", include_descendants: false}
+      - {vocabulary: SNOMED, code: "75610003", label: "Mucopolysaccharidosis, MPS-I", include_descendants: false}
+      - {vocabulary: SNOMED, code: "190938004", label: "Mucopolysaccharidosis, type 1: (& [gargoylism] or [Hurler's syndrome] or [Scheie's syndrome]) (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "267453008", label: "Mucopolysaccharidosis type I (disorder)", include_descendants: false}
+    text_terms:
+      - "MPS I H"
+      - "MPS I H-S"
+      - "mucopolysaccharidosis type 1"
+      - "mucopolysaccharidosis type 1H"
+      - "mucopolysaccharidosis type 1H/S"
+      - "mucopolysaccharidosis type 1S"
+      - "Mucopolysaccharidosis Type I"
+      - "mucopolysaccharidosis type I"
+      - "mucopolysaccharidosis type IH"
+      - "mucopolysaccharidosis type IH/S"
+      - "Alpha-L-iduronidase deficiency"
+      - "Hurler disease"
+      - "Hurler syndrome"
+      - "Hurler-Scheie syndrome"
+      - "mucopolysaccharidosis, mps-I-s"
+      - "Scheie syndrome"
+  - id: f2
+    module: genetic_finding
+    name: "Pathogenic or likely pathogenic IDUA variant"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: LOINC, code: "53037-8", label: "Genetic variation clinical significance [Imp]", include_descendants: false}
+    genetic:
+      gene_symbol: IDUA
+      hgnc_id: HGNC:5391
+      interpretations:
+        - {vocabulary: LOINC, code: "LA6668-3", label: Pathogenic}
+        - {vocabulary: LOINC, code: "LA26332-9", label: "Likely pathogenic"}
+  - id: f3
+    module: diagnostic_test
+    name: "Alpha-L-iduronidase, below the reference range"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: LOINC, code: "1699-8", label: "Alpha-L-iduronidase [Enzymatic activity/mass] in Tissue", include_descendants: false}
+      - {vocabulary: LOINC, code: "24056-4", label: "Alpha-L-iduronidase [Enzymatic activity/mass] in Fibroblast", include_descendants: false}
+      - {vocabulary: LOINC, code: "24057-2", label: "Alpha-L-iduronidase [Enzymatic activity/mass] in Leukocytes", include_descendants: false}
+    result:
+      kind: numeric
+      operator: below_ref_low
+
+disjuncts:
+  - {id: d1, feature: f1, label: "mucopolysaccharidosis type 1 diagnosis codes"}
+  - {id: d2, feature: f2, label: "Pathogenic or likely pathogenic IDUA variant"}
+  - {id: d3, feature: f3, label: "Alpha-L-iduronidase, below the reference range"}

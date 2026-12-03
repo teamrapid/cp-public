@@ -1,0 +1,61 @@
+# mondo0001029-klippel-feil-syndrome_L1_v1.1.yaml
+cp_name: mondo0001029-klippel-feil-syndrome_L1_v1.1
+schema_version: "0.1.1"
+title: "Klippel-Feil syndrome – Level 1"
+disease:
+  mondo_id: MONDO:0001029
+  slug: klippel-feil-syndrome
+  name: "Klippel-Feil syndrome"
+  included_mondo_ids: [MONDO:0001029, MONDO:0007306, MONDO:0008958, MONDO:0013375]
+level: L1
+search_mode: population
+provenance:
+  authored_by: "Freya B-P"
+  authored_date: "2026-12-03"
+  change_note: "SNOMED codes matched exactly, without descendants."
+  supersedes: mondo0001029-klippel-feil-syndrome_L1_v1.0
+expected_flag_rate:
+  basis: measured
+  source: "Orphanet prevalence, Mendelian curation record 066d0f8"
+  low_per_100k: 0.2
+  high_per_100k: 1.8
+notes: "Expected flag rate: ascertainment 10%-90% of true cases diagnosed and coded."
+
+features:
+  - id: f1
+    module: diagnostic_code
+    name: "Klippel-Feil syndrome diagnosis codes"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: ICD10CM, code: "Q76.1", label: "Klippel-Feil syndrome", include_descendants: true}
+      - {vocabulary: SNOMED, code: "5601008", label: "Klippel-Feil sequence", include_descendants: false}
+      - {vocabulary: SNOMED, code: "129581007", label: "Congenital dystrophia brevicollis (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "205441002", label: "Klippel-Feil syndrome NOS (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "388981000", label: "Congenital dystrophia brevicollis (disorder)", include_descendants: false}
+    text_terms:
+      - "isolated Klippel-Feil syndrome caused by mutation in GDF3"
+      - "isolated Klippel-Feil syndrome caused by mutation in GDF6"
+      - "isolated Klippel-Feil syndrome caused by mutation in MEOX1"
+      - "Klippel-Feil syndrome 1, autosomal dominant"
+      - "Klippel-Feil syndrome 2, autosomal recessive"
+      - "Klippel-Feil syndrome 3, autosomal dominant"
+      - "GDF3 isolated Klippel-Feil syndrome"
+      - "GDF6 isolated Klippel-Feil syndrome"
+      - "MEOX1 isolated Klippel-Feil syndrome"
+      - "Klippel-Feil Sequence"
+  - id: f2
+    module: genetic_finding
+    name: "Pathogenic or likely pathogenic MEOX1 variant"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: LOINC, code: "53037-8", label: "Genetic variation clinical significance [Imp]", include_descendants: false}
+    genetic:
+      gene_symbol: MEOX1
+      hgnc_id: HGNC:7013
+      interpretations:
+        - {vocabulary: LOINC, code: "LA6668-3", label: Pathogenic}
+        - {vocabulary: LOINC, code: "LA26332-9", label: "Likely pathogenic"}
+
+disjuncts:
+  - {id: d1, feature: f1, label: "Klippel-Feil syndrome diagnosis codes"}
+  - {id: d2, feature: f2, label: "Pathogenic or likely pathogenic MEOX1 variant"}

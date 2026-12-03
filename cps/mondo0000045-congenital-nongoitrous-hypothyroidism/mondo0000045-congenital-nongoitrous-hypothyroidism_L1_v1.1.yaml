@@ -1,0 +1,89 @@
+# mondo0000045-congenital-nongoitrous-hypothyroidism_L1_v1.1.yaml
+cp_name: mondo0000045-congenital-nongoitrous-hypothyroidism_L1_v1.1
+schema_version: "0.1.1"
+title: "congenital nongoitrous hypothyroidism – Level 1"
+disease:
+  mondo_id: MONDO:0000045
+  slug: congenital-nongoitrous-hypothyroidism
+  name: "congenital nongoitrous hypothyroidism"
+  included_mondo_ids:
+    - MONDO:0000045
+    - MONDO:0009154
+    - MONDO:0010142
+    - MONDO:0012360
+    - MONDO:0013757
+    - MONDO:0024264
+    - MONDO:0026731
+    - MONDO:0026732
+    - MONDO:0032819
+level: L1
+search_mode: population
+provenance:
+  authored_by: "Freya B-P"
+  authored_date: "2026-12-03"
+  change_note: "SNOMED codes matched exactly, without descendants."
+  supersedes: mondo0000045-congenital-nongoitrous-hypothyroidism_L1_v1.0
+expected_flag_rate:
+  basis: class_band
+  source: "Orphanet prevalence, Mendelian curation record 066d0f8"
+  high_per_100k: 45.0
+notes: "Expected flag rate: ascertainment 10%-90% of true cases diagnosed and coded."
+
+features:
+  - id: f1
+    module: diagnostic_code
+    name: "congenital nongoitrous hypothyroidism diagnosis codes"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: ICD10CM, code: "E03.1", label: "Congenital hypothyroidism without goiter", include_descendants: true}
+      - {vocabulary: SNOMED, code: "725462002", label: "Congenital central hypothyroidism due to thyrotropin-releasing hormone receptor deficiency", include_descendants: false}
+      - {vocabulary: SNOMED, code: "1230272009", label: "Congenital hypothyroidism due to thyroid stimulating hormone receptor mutation (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "1260240000", label: "Resistance to thyroid hormone due to mutation in thyroid hormone receptor alpha (disorder)", include_descendants: false}
+      - {vocabulary: SNOMED, code: "1366539009", label: "Resistance to thyroid stimulating hormone syndrome (disorder)", include_descendants: false}
+    text_terms:
+      - "hypothyroidism, congenital, nongoitrous caused by mutation in NKX2-5"
+      - "hypothyroidism, congenital, nongoitrous caused by mutation in THRA"
+      - "central hypothyroidism due to TRH receptor deficiency"
+      - "hypothyroidism, congenital, nongoitrous, 9, X-linked recessive"
+      - "hypothyroidism, congenital, nongoitrous, type 1"
+      - "hypothyroidism, congenital, nongoitrous, type 5"
+      - "hypothyroidism, congenital, nongoitrous, type 6"
+      - "resistance to thyrotropin-releasing hormone syndrome"
+      - "hypothyroidism, congenital nongoitrous, 5"
+      - "hypothyroidism, congenital, nongoitrous, 2"
+      - "hypothyroidism, congenital, nongoitrous, 3"
+      - "hypothyroidism, congenital, nongoitrous, 5"
+      - "hypothyroidism, congenital, nongoitrous, 6"
+      - "hypothyroidism, congenital, nongoitrous, 7"
+      - "NKX2-5 hypothyroidism, congenital, nongoitrous"
+      - "THRA hypothyroidism, congenital, nongoitrous"
+      - "TRH resistance syndrome"
+  - id: f2
+    module: genetic_finding
+    name: "Pathogenic or likely pathogenic IRS4 variant"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: LOINC, code: "53037-8", label: "Genetic variation clinical significance [Imp]", include_descendants: false}
+    genetic:
+      gene_symbol: IRS4
+      hgnc_id: HGNC:6128
+      interpretations:
+        - {vocabulary: LOINC, code: "LA6668-3", label: Pathogenic}
+        - {vocabulary: LOINC, code: "LA26332-9", label: "Likely pathogenic"}
+  - id: f3
+    module: genetic_finding
+    name: "Pathogenic or likely pathogenic TBL1X variant"
+    specificity_tier: 1
+    codes:
+      - {vocabulary: LOINC, code: "53037-8", label: "Genetic variation clinical significance [Imp]", include_descendants: false}
+    genetic:
+      gene_symbol: TBL1X
+      hgnc_id: HGNC:11585
+      interpretations:
+        - {vocabulary: LOINC, code: "LA6668-3", label: Pathogenic}
+        - {vocabulary: LOINC, code: "LA26332-9", label: "Likely pathogenic"}
+
+disjuncts:
+  - {id: d1, feature: f1, label: "congenital nongoitrous hypothyroidism diagnosis codes"}
+  - {id: d2, feature: f2, label: "Pathogenic or likely pathogenic IRS4 variant"}
+  - {id: d3, feature: f3, label: "Pathogenic or likely pathogenic TBL1X variant"}

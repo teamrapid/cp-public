@@ -9,6 +9,8 @@
 #   - cp is the CP name (the CP file name without .yaml).
 #   - batch belongs to the disease entity: it is set at the disease's first release
 #     and an updated CP always keeps the batch it was first released in.
+#   - batch 0 is the October 2026 test batch. A disease's batch follows its RAPID
+#     entity id, so a test CP (mondo… name) does not set the batch of a RAPID entity.
 #
 # Example of a later release with an update:
 #   - date: 2026-12-15
@@ -29,4 +31,18 @@ releases:
       - {cp: RAPID000011-mps4a_L1_v1.1, batch: 1}
       - {cp: RAPID000012-mps4b_L1_v1.1, batch: 1}
       - {cp: RAPID000013-pnh_L1_v1.1, batch: 1}
+    updated: []
+
+  - date: 2026-12-03
+    new:
+      - {cp: mondo0000045-congenital-nongoitrous-hypothyroidism_L1_v1.1, batch: 0}  # test cp
+      - {cp: mondo0000188-glut1-deficiency-syndrome_L1_v1.1, batch: 0}  # test cp
+      - {cp: mondo0001029-klippel-feil-syndrome_L1_v1.1, batch: 0}  # test cp
+      - {cp: mondo0001117-methemoglobinemia_L1_v1.1, batch: 0}  # test cp
+      - {cp: mondo0001220-hypoparathyroidism_L1_v1.1, batch: 0}  # test cp
+      - {cp: mondo0001347-facioscapulohumeral-muscular-dystrophy_L1_v1.1, batch: 0}  # test cp
+      - {cp: mondo0001422-primary-aldosteronism_L1_v1.1, batch: 0}  # test cp
+      - {cp: mondo0001586-mucopolysaccharidosis-type-1_L1_v1.1, batch: 0}  # test cp
+      - {cp: mondo0001734-tuberous-sclerosis_L1_v1.1, batch: 0}  # test cp
+      - {cp: mondo0001901-selective-igg-subclass-deficiency_L1_v1.1, batch: 0}  # test cp
     updated: []
